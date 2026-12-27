@@ -132,7 +132,7 @@ function search(query){
   }
   for(const n of nodes)if(!n.none)n.reason+=' '+fameLine(n.d,n.f,n.y);
   const works=nodes.map(n=>{const d=n.d;return{id:'n'+d.id,img:`https://api.nga.gov/iiif/${d.uuid}/full/!400,400/0/default.jpg`,title:d.title,artist:d.artist,year:d.date,medium:d.medium,
-    collection:'National Gallery of Art, Washington D.C.',ngaUrl:`https://www.nga.gov/artworks/${d.id}`,description:d.desc.split(/(?<=[.!?])\s+/).slice(0,4).join(' '),analysis:'',tags:[...d.terms.map(t=>t.toLowerCase()),...new Set(words(d.desc))],
+    collection:'National Gallery of Art, Washington D.C.',ngaUrl:`https://www.nga.gov/collection/art-object-page.${d.id}.html`,description:d.desc.split(/(?<=[.!?])\s+/).slice(0,4).join(' '),analysis:'',tags:[...d.terms.map(t=>t.toLowerCase()),...new Set(words(d.desc))],
     spreadX:n.x,spreadY:n.y,focusedX:50,focusedY:50,baseSize:n.f>1?68:62,relevance:.8,quadX:n.x,quadY:n.y};});
   return{works,preset:nodes.map((n,i)=>({id:works[i].id,x:n.x,y:n.y,reason:n.reason,tag:n.none?'A place to start':undefined}))};
 }
